@@ -23,4 +23,4 @@ Renovate reads the number as the version `18`, as pnpm does, and proposes an upd
 
 ## Link to the Renovate Issue or Discussion
 
-Fixed by a pull request in renovatebot/renovate (link added once it is open).
+Fixed by https://github.com/renovatebot/renovate/pull/48978
