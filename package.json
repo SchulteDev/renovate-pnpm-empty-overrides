@@ -1,0 +1,7 @@
+{
+  "name": "renovate-pnpm-empty-overrides",
+  "private": true,
+  "dependencies": {
+    "react": "catalog:"
+  }
+}
