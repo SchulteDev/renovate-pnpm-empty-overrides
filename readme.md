@@ -1,23 +1,26 @@
-# Empty `overrides:` key makes Renovate skip pnpm-workspace.yaml
+# Numeric version makes Renovate skip pnpm-workspace.yaml
+
+This is the `numeric-version` branch. The `main` branch reproduces a different bug.
 
 ## Current behavior
 
-The `overrides:` key in `pnpm-workspace.yaml` holds only a comment, so it parses as `null`.
-pnpm accepts this file, and `pnpm install` succeeds.
+The `react` version in the default catalog is the unquoted number `18`.
+pnpm reads it as the version `18`, and `pnpm install` succeeds.
 
 Renovate rejects the whole file and logs:
 
 ```
 WARN: Failed to parse pnpm-workspace.yaml file
-"err": {"message": "Schema error", "issues": {"overrides": "Invalid input: expected record, received null"}}
+"err": {"message": "Schema error", "issues": {"catalog": {"react": "Invalid input: expected string, received number"}}}
 ```
 
-The `react` dependency in the default catalog is never extracted or updated, and the run still succeeds.
+The `react` dependency in the catalog is never extracted or updated, and the run still succeeds.
+The same happens for a number in `catalogs:` or `overrides:`.
 
 ## Expected behavior
 
-Renovate treats an empty `overrides:` key as absent, as pnpm does, and proposes an update for `react` in the catalog.
+Renovate reads the number as the version `18`, as pnpm does, and proposes an update for `react` in the catalog.
 
 ## Link to the Renovate Issue or Discussion
 
-Fixed by https://github.com/renovatebot/renovate/pull/48977
+Fixed by a pull request in renovatebot/renovate (link added once it is open).

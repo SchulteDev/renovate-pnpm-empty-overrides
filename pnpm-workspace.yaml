@@ -2,7 +2,4 @@ packages:
   - packages/*
 
 catalog:
-  react: 19.0.0
-
-overrides:
-  # "foo": "1.0.0"
+  react: 18
