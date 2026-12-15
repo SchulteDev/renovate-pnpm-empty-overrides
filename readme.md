@@ -20,4 +20,4 @@ Renovate treats an empty `overrides:` key as absent, as pnpm does, and proposes 
 
 ## Link to the Renovate Issue or Discussion
 
-Fixed by a pull request in renovatebot/renovate (link added once it is open).
+Fixed by https://github.com/renovatebot/renovate/pull/48977
